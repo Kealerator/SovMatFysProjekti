@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from scipy.signal import butter, filtfilt
 import streamlit as st
 
-df = pd.read_csv('data/Linear Acceleration.csv')
+df = pd.read_csv('https://raw.githubusercontent.com/Kealerator/SovMatFysProjekti/main/data/Linear%20Acceleration.csv')
 t = df['Time (s)']
 z = df['Linear Acceleration z (m/s^2)']
 
@@ -35,7 +35,7 @@ st.write('Askelmäärä suodatetusta datasta:', askeleet)
 st.write('Askelmäärä fourier:', askeleet_fourier)
 
 # matka gps:stä
-gps = pd.read_csv('data/Location.csv')
+gps = pd.read_csv('https://raw.githubusercontent.com/Kealerator/SovMatFysProjekti/main/data/Location.csv')
 lat = np.radians(gps['Latitude (°)'])
 lon = np.radians(gps['Longitude (°)'])
 a = np.sin(lat.diff() / 2)**2 + np.cos(lat.shift()) * np.cos(lat) * np.sin(lon.diff() / 2)**2
